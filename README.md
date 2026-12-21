@@ -4,40 +4,18 @@
 
 # Welcome to AWS DeepRacer Event Manager (DREM)
 
-> [!IMPORTANT]
-> **DREM has been sunset and is no longer actively developed.** Its successor is
-> **[DeepRacer on AWS (DRonAWS)](https://github.com/aws-solutions/deepracer-on-aws)**
-> ([solution page](https://aws.amazon.com/solutions/implementations/deepracer-on-aws)).
-> Since v1.3.0, DRonAWS includes race management for in-person events, covering
-> events with multiple tracks, timekeeping, combined leaderboards, fleets and car
-> management, model upload to cars, a commentator view, a public leaderboard and a
-> streaming overlay. Please plan to move your events to DRonAWS.
+> [!WARNING]
+> **DREM is deprecated.** v3.4.0 is the final release. It still deploys and this
+> repository stays available for reference, but it only receives occasional security
+> fixes until it is archived. New features and pull requests are no longer accepted.
 >
-> The final DREM release is still deployable and this repository stays available for
-> reference, but new features and pull requests will not be accepted.
-
-## Thank you
-
-DREM grew from a tool for timing AWS DeepRacer races into the platform behind in-person
-events around the world, from AWS Summits to community meetups, universities and
-corporate leagues. That happened because of the people who built it, tested it at
-trackside, filed issues, translated it and kept it running.
-
-Thank you to everyone who contributed code, especially
-[@StevenAskwith](https://github.com/StevenAskwith),
-[@davidfsmith](https://github.com/davidfsmith),
-[@esbjj](https://github.com/esbjj),
-[@larsll](https://github.com/larsll),
-[@daniellindner](https://github.com/daniellindner),
-[@marcobuss](https://github.com/marcobuss),
-[@chrisscudder](https://github.com/chrisscudder),
-[@franky920920](https://github.com/franky920920),
-[@yasaws](https://github.com/yasaws),
-[@anindith123](https://github.com/anindith123),
-[@MarkitectRoss](https://github.com/MarkitectRoss) and
-[@mattcamp](https://github.com/mattcamp).
-Thank you also to every event organiser, timekeeper, commentator and racer who used DREM
-and told us what to fix. Much of what you asked for now lives on in DRonAWS.
+> **Use [DeepRacer on AWS](https://docs.aws.amazon.com/solutions/deepracer-on-aws/)
+> instead** ([source on GitHub](https://github.com/aws-solutions/deepracer-on-aws)).
+> Since v1.3.0 it includes race management for in-person events: multiple tracks,
+> timekeeping, combined leaderboards, fleet and car management, model upload to cars,
+> a commentator view, a public leaderboard and a streaming overlay.
+>
+> If you run DREM today, see [Moving to DeepRacer on AWS](#moving-to-deepracer-on-aws).
 
 ## Moving to DeepRacer on AWS
 
@@ -47,9 +25,9 @@ and told us what to fix. Much of what you asked for now lives on in DRonAWS.
    included, so download any you want to keep from the S3 buckets.
 2. **Deploy DRonAWS** by following its
    [deployment guide](https://docs.aws.amazon.com/solutions/latest/deepracer-on-aws/prerequisites.html).
-3. **Bring your history across (optional).** See
-   [docs/migrating-to-dronaws.md](./docs/migrating-to-dronaws.md) for how DREM data maps
-   onto DRonAWS and the options for importing it.
+3. **Keep your history.** There is no automated importer. Your export is the record of
+   past events. [docs/migrating-to-dronaws.md](./docs/migrating-to-dronaws.md) describes
+   how DREM data maps onto DRonAWS, if you want to recreate anything there.
 4. **Re-register your cars and timers** with DRonAWS. Cars and timers are registered as
    SSM hybrid activations, so their registrations cannot be copied from DREM.
 5. **Remove DREM** when you no longer need it. Follow the [Cleanup](#cleanup) steps,
@@ -566,3 +544,30 @@ See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more inform
 ## License
 
 This library is licensed under the MIT-0 License. See the [LICENSE](LICENSE.md) file.
+
+## Thank you
+
+DREM grew from a tool for timing AWS DeepRacer races into the platform behind in-person
+events around the world, from AWS Summits and re:Invent to community meetups,
+universities and corporate leagues. That happened because of the people who built it,
+tested it at trackside, filed issues, translated it and kept it running.
+
+Thank you to everyone who contributed code:
+[@StevenAskwith](https://github.com/StevenAskwith),
+[@davidfsmith](https://github.com/davidfsmith),
+[@esbjj](https://github.com/esbjj),
+[@larsll](https://github.com/larsll),
+[@daniellindner](https://github.com/daniellindner),
+[@marcobuss](https://github.com/marcobuss),
+[@chrisscudder](https://github.com/chrisscudder),
+[@franky920920](https://github.com/franky920920),
+[@yasaws](https://github.com/yasaws),
+[@anindith123](https://github.com/anindith123),
+[@MarkitectRoss](https://github.com/MarkitectRoss),
+[@mattcamp](https://github.com/mattcamp),
+Mike Glover, David Hache and Askar Serikov.
+
+And thank you to everyone else who has contributed to DREM over the years: the event
+organisers, pit crews, timekeepers, commentators, translators, testers and supporters
+who helped make it happen, and every racer who lined up on the grid. Much of what you
+asked for lives on in DeepRacer on AWS.

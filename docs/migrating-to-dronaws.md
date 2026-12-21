@@ -5,7 +5,7 @@ This page explains what can be moved across, how DREM data maps onto DRonAWS, an
 options for doing it.
 
 > **Status:** DRonAWS has no bulk import for events, races or leaderboards, and there is
-> not yet an automated DREM-to-DRonAWS importer. What you can do today is export and
+> no automated DREM-to-DRonAWS importer. What you can do today is export and
 > archive your DREM data, and either recreate the events you care about by hand or
 > script a replay using the mapping below.
 
