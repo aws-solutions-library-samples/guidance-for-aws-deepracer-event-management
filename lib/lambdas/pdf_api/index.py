@@ -47,7 +47,7 @@ def generate_race_results_pdf(eventId: str, type: str, userId: str = None, track
         shared.enforce_racer_self_service(requester, userId)
 
     job_id = str(uuid.uuid4())
-    now = dt.datetime.utcnow()
+    now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
     item = {
         "jobId": job_id,
         "status": "PENDING",
@@ -70,7 +70,7 @@ def generate_race_results_pdf(eventId: str, type: str, userId: str = None, track
 
 @app.resolver(type_name="Mutation", field_name="updatePdfJob")
 def update_pdf_job(jobId: str, status: str, s3Key: str = None, filename: str = None, error: str = None):  # noqa: A002
-    now_iso = dt.datetime.utcnow().isoformat() + "Z"
+    now_iso = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).isoformat() + "Z"
     expr_parts = ["#status = :status", "#completedAt = :completedAt"]
     names = {"#status": "status", "#completedAt": "completedAt"}
     values = {":status": status, ":completedAt": now_iso}

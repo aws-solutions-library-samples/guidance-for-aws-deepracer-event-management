@@ -59,7 +59,7 @@ def _render_and_upload(job: dict) -> tuple[str, str]:
         raise ValueError("Cannot generate PDF for an event with no races")
     ranked = shared.build_ranked(event, races)
     brand = shared.default_brand()
-    generated_at = dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+    generated_at = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%d %H:%M UTC")
 
     t = job["type"]
     if t == "ORGANISER_SUMMARY":

@@ -128,7 +128,7 @@ def add_model(**args):
 
     # Make the model available for operators via the operatorAvailableModelsIndex GSI
     item["gsiAvailableForOperator"] = "yes"
-    item["gsiUploadedTimestamp"] = int(datetime.datetime.utcnow().timestamp() * 1000)
+    item["gsiUploadedTimestamp"] = int(datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).timestamp() * 1000)
 
     ddb_update_expressions = dynamo_helpers.generate_update_query(item)
 

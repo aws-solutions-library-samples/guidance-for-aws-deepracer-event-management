@@ -169,7 +169,7 @@ def format_lap(time_ms):
 
 
 def s3_key(event_id: str, name: str) -> str:
-    ts = dt.datetime.utcnow().strftime("%Y%m%d-%H%M%S")
+    ts = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y%m%d-%H%M%S")
     uid = uuid.uuid4().hex[:8]
     return f"{event_id}/{name}-{ts}-{uid}{'.zip' if name == 'certificates' else '.pdf'}"
 
