@@ -14,9 +14,9 @@
     "rpi-gpio": "^2.1.7"
   },
   "engines": {
-    "node": ">=24.0.0"
+    "node": "^22.22.2 || ^24.15.0"
   },
-  "recommendedNode": "20.x LTS",
+  "recommendedNode": "24.x LTS (22.x LTS on a 32-bit OS)",
   "overrides": {
     "node-libgpiod": {
       "node-gyp": "^13.2.0"
