@@ -500,7 +500,7 @@ the setting.
 ### Upgrade to v3.4.0 through v3.3.1
 
 v3.4.0 needs a newer CDK CLI than the one the v3.3.0 pipeline uses, and a pipeline can only update
-its own CLI after a successful build. v3.3.1 changes nothing except that CLI version, so upgrade in
+its own CLI after a successful build. v3.3.1 only updates the pipeline's own tooling, so upgrade in
 sequence: **v3.3.0 → v3.3.1 → v3.4.0**. Let the v3.3.1 pipeline run finish (it updates itself, then
 redeploys) before you move to v3.4.0. If you follow `release/stable`, this happens automatically as
 each release is published.
