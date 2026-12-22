@@ -232,6 +232,23 @@ To have a custom URL, rather than the default URL in `cloudfront.net`, add `doma
 
 DREM will be available on `drem.your_domain`. It is possible to configure this retrospectively for already deployed DREM instances.
 
+#### Optional: Disable the model optimizer
+
+After a model passes the virus scan, DREM converts it to OpenVINO IR (`model.xml` / `model.bin`)
+so stock cars can load it straight away, and marks it `OPTIMIZED`. This uses a Docker image built
+on Ubuntu 20.04 with Intel's OpenVINO 2021 packages, which is rebuilt on every deploy.
+
+To skip it, add this line to `build.config` and redeploy:
+
+```sh
+echo "model_optimizer=false" >> build.config
+```
+
+With the optimizer off, uploaded models stay `AVAILABLE` and cars convert `model.pb` themselves the
+first time it is loaded, so that load is slower. Models that are already `OPTIMIZED` keep working.
+The optimizer only holds stateless resources, so turning it off or back on loses no data, but
+models uploaded while it was off are not optimized later.
+
 ### Option 2. Deploy DREM as a developer / contributor
 
 #### Prerequisites
@@ -466,6 +483,16 @@ aws ssm delete-parameter --name /drem/S3RepoBucket --region $REGION
 ```
 
 ## Known issues
+
+### Deploy fails building the ModelOptimizer image
+
+If the pipeline's `Assets` stage, or `make manual.deploy`, fails building the `ModelsOptimizerFunction`
+image (for example `apt-get` can't reach `apt.repos.intel.com/openvino/2021`, or the
+`ubuntu:20.04` base image can't be pulled), the legacy OpenVINO 2021 packages it depends on are no
+longer available. Set `model_optimizer=false` in `build.config` and redeploy. See
+[Optional: Disable the model optimizer](#optional-disable-the-model-optimizer). If you use the
+pipeline, run `make pipeline.deploy` once after changing `build.config` so the pipeline picks up
+the setting.
 
 ### Upgrade to v3.4.0 through v3.3.1
 
