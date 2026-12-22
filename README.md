@@ -593,27 +593,5 @@ This library is licensed under the MIT-0 License. See the [LICENSE](LICENSE.md) 
 
 ## Thank you
 
-DREM grew from a tool for timing AWS DeepRacer races into the platform behind in-person
-events around the world, from AWS Summits and re:Invent to community meetups,
-universities and corporate leagues. That happened because of the people who built it,
-tested it at trackside, filed issues, translated it and kept it running.
-
-Thank you to everyone who contributed code:
-[@StevenAskwith](https://github.com/StevenAskwith),
-[@davidfsmith](https://github.com/davidfsmith),
-[@esbjj](https://github.com/esbjj),
-[@larsll](https://github.com/larsll),
-[@daniellindner](https://github.com/daniellindner),
-[@marcobuss](https://github.com/marcobuss),
-[@chrisscudder](https://github.com/chrisscudder),
-[@franky920920](https://github.com/franky920920),
-[@yasaws](https://github.com/yasaws),
-[@anindith123](https://github.com/anindith123),
-[@MarkitectRoss](https://github.com/MarkitectRoss),
-[@mattcamp](https://github.com/mattcamp),
-Mike Glover, David Hache and Askar Serikov.
-
-And thank you to everyone else who has contributed to DREM over the years: the event
-organisers, pit crews, timekeepers, commentators, translators, testers and supporters
-who helped make it happen, and every racer who lined up on the grid. Much of what you
-asked for lives on in DeepRacer on AWS.
+Thanks to everyone who has helped with DREM over the years, whether with code or behind
+the scenes. Couldn't have done it without you all!
