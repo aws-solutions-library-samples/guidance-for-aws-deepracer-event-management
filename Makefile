@@ -30,6 +30,14 @@ else
 require_approval_arg =
 endif
 
+# Optional: set model_optimizer=false in build.config to skip the ModelOptimizer
+# (OpenVINO 2021 on Ubuntu 20.04) Docker image entirely. See README Known issues.
+ifdef model_optimizer
+model_optimizer_arg = -c model_optimizer=$(model_optimizer)
+else
+model_optimizer_arg =
+endif
+
 ## CONSTANTS
 dremSrcPath := website/src
 leaderboardSrcPath := website/leaderboard/src
@@ -41,7 +49,7 @@ VENV_PYTHON := .venv/bin/python3
 # isn't set in build.config — passing an empty string is a no-op for cdk.
 CDK_CONTEXT := -c email=$(email) -c label=$(label) -c account=$(account_id) \
                -c region=$(region) -c source_branch=$(source_branch) \
-               -c source_repo=$(source_repo) $(domain_name_arg)
+               -c source_repo=$(source_repo) $(domain_name_arg) $(model_optimizer_arg)
 
 ## ----------------------------------------------------------------------------
 .PHONY: help

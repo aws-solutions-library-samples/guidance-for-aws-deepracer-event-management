@@ -190,6 +190,10 @@ describe('DeepracerEventManagerStack', () => {
     expect(templateJson).toContain('ChassisSerialStatus');
   });
 
+  test('deploys the ModelOptimizer nested stack by default', () => {
+    expect(templateJson).toContain('ModelOptimizerNestedStack');
+  });
+
   test('wires the cross-hostname race history: resolver + schema types (#66)', () => {
     // #66 — the cross-hostname race-history query + types must synthesise.
     template.hasResourceProperties('AWS::AppSync::Resolver', {
@@ -198,5 +202,54 @@ describe('DeepracerEventManagerStack', () => {
     });
     expect(templateJson).toContain('CarRaceHistoryActivation');
     expect(templateJson).toContain('CarRaceHistorySummary');
+  });
+});
+
+describe('DeepracerEventManagerStack with model_optimizer=false', () => {
+  test('omits the ModelOptimizer nested stack and its image, but keeps the rest of the model pipeline', () => {
+    const app = makeApp();
+    const base = new BaseStack(app, 'TestBaseNoOpt', { email: 'test@example.com', labelName: 'test', env: ENV });
+    const infra = new DeepracerEventManagerStack(app, 'TestInfraNoOpt', {
+      baseStackName: base.stackName,
+      enableModelOptimizer: false,
+      env: ENV,
+    });
+    const json = JSON.stringify(Template.fromStack(infra).toJSON());
+    expect(json).not.toContain('ModelOptimizerNestedStack');
+    // The scan step that hands models to the optimizer still exists.
+    expect(json).toContain('ClamscanServerless');
+    // The optimizer's Docker image asset (lib/lambdas/models_optimize) is not referenced at all.
+    const assembly = app.synth();
+    const assets = JSON.stringify(assembly.getStackArtifact(infra.artifactId).assets);
+    const nested = assembly.stacks.map((s) => s.stackName).join(',');
+    expect(nested).not.toContain('ModelOptimizer');
+    expect(assets).not.toContain('models_optimize');
+  });
+});
+
+describe('CdkPipelineStack with model_optimizer=false', () => {
+  test('carries the flag into the self-mutating synth command', () => {
+    const app = makeApp();
+    const stack = new CdkPipelineStack(app, 'TestPipelineNoOpt', {
+      labelName: 'test',
+      sourceRepo: 'aws-solutions-library-samples/guidance-for-aws-deepracer-event-management',
+      sourceBranchName: 'main',
+      email: 'test@example.com',
+      enableModelOptimizer: false,
+      env: { account: '123456789012', region: 'eu-west-2' },
+    });
+    expect(JSON.stringify(Template.fromStack(stack).toJSON())).toContain('-c model_optimizer=false');
+  });
+
+  test('does not add the flag by default', () => {
+    const app = makeApp();
+    const stack = new CdkPipelineStack(app, 'TestPipelineDefault', {
+      labelName: 'test',
+      sourceRepo: 'aws-solutions-library-samples/guidance-for-aws-deepracer-event-management',
+      sourceBranchName: 'main',
+      email: 'test@example.com',
+      env: { account: '123456789012', region: 'eu-west-2' },
+    });
+    expect(JSON.stringify(Template.fromStack(stack).toJSON())).not.toContain('model_optimizer');
   });
 });

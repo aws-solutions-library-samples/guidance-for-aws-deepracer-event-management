@@ -25,6 +25,7 @@ export interface InfrastructurePipelineStageProps extends cdk.StackProps {
   email: string;
   env: Environment;
   domainName?: string;
+  enableModelOptimizer?: boolean;
 }
 
 class InfrastructurePipelineStage extends Stage {
@@ -47,6 +48,7 @@ class InfrastructurePipelineStage extends Stage {
     });
     const stack = new DeepracerEventManagerStack(this, 'infrastructure', {
       baseStackName: baseStack.stackName,
+      enableModelOptimizer: props.enableModelOptimizer,
     });
     // Base deploys before infrastructure so SSM parameters exist when
     // CloudFormation resolves them at changeset creation time.
@@ -67,6 +69,7 @@ export interface CdkPipelineStackProps extends cdk.StackProps {
   env: Environment;
   domainName?: string;
   requireApproval?: boolean;
+  enableModelOptimizer?: boolean;
 }
 
 export class CdkPipelineStack extends cdk.Stack {
@@ -132,7 +135,10 @@ export class CdkPipelineStack extends cdk.Stack {
             ` -c account=${props.env.account} -c region=${props.env.region}` +
             ` -c source_branch=${props.sourceBranchName} -c source_repo=${props.sourceRepo}` +
             (props.domainName ? ` -c domain_name=${props.domainName}` : '') +
-            (props.requireApproval === false ? ` -c require_approval=false` : ''),
+            (props.requireApproval === false ? ` -c require_approval=false` : '') +
+            // Must be carried into the synth command, otherwise the self-mutating
+            // pipeline would re-enable the optimizer on its next run.
+            (props.enableModelOptimizer === false ? ` -c model_optimizer=false` : ''),
         ],
         partialBuildSpec: codebuild.BuildSpec.fromObject({
           reports: {

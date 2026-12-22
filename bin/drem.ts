@@ -72,6 +72,13 @@ if (domainName) {
   domainName = undefined;
 }
 
+// model_optimizer=false skips the ModelOptimizer construct (and its Docker image
+// build) entirely. Default is enabled.
+const enableModelOptimizer = app.node.tryGetContext('model_optimizer') !== 'false';
+if (!enableModelOptimizer) {
+  console.info('Model optimizer disabled (model_optimizer=false)');
+}
+
 if (app.node.tryGetContext('manual_deploy') === 'True') {
   console.info('Manual Deploy started....');
 
@@ -84,6 +91,7 @@ if (app.node.tryGetContext('manual_deploy') === 'True') {
 
   new DeepracerEventManagerStack(app, `drem-backend-${labelName}-infrastructure`, {
     baseStackName: baseStack.stackName,
+    enableModelOptimizer: enableModelOptimizer,
     env: env,
   });
 } else {
@@ -96,6 +104,7 @@ if (app.node.tryGetContext('manual_deploy') === 'True') {
     email: mailAddress,
     domainName: domainName,
     requireApproval: requireApproval,
+    enableModelOptimizer: enableModelOptimizer,
     env: env,
   });
 }

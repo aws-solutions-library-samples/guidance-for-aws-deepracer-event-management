@@ -35,6 +35,14 @@ import { UserManager } from './constructs/user-manager';
 
 export interface DeepracerEventManagerStackProps extends cdk.StackProps {
   baseStackName: string;
+  /**
+   * Deploy the ModelOptimizer (OpenVINO 2021 IR conversion after the virus scan).
+   * Defaults to true. Set `model_optimizer=false` in build.config to skip it, e.g. if
+   * the Intel OpenVINO 2021 apt repo or the Ubuntu 20.04 base image is no longer
+   * available and the image build is failing every deploy. Without it, uploaded
+   * models stay AVAILABLE (not OPTIMIZED) and cars convert model.pb on first load.
+   */
+  enableModelOptimizer?: boolean;
 }
 
 export class DeepracerEventManagerStack extends cdk.Stack {
@@ -145,14 +153,16 @@ export class DeepracerEventManagerStack extends cdk.Stack {
       appsyncApi: appsyncResources,
     });
 
-    const modelOptimizer = new ModelOptimizer(this, 'ModelOptimizer', {
-      logsBucket: logsBucket,
-      modelsBucket: modelsManager.modelsBucket,
-      account: this.account,
-      eventbus: eventbus,
-      appsyncApi: appsyncResources,
-      clamScanPost: clamscan.postLambda,
-    });
+    if (props.enableModelOptimizer !== false) {
+      new ModelOptimizer(this, 'ModelOptimizer', {
+        logsBucket: logsBucket,
+        modelsBucket: modelsManager.modelsBucket,
+        account: this.account,
+        eventbus: eventbus,
+        appsyncApi: appsyncResources,
+        clamScanPost: clamscan.postLambda,
+      });
+    }
 
     const carManager = new CarManager(this, 'CarManager', {
       appsyncApi: appsyncResources,
