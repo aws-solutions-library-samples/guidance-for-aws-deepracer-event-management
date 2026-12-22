@@ -16,7 +16,7 @@ import { BaseStack } from './base-stack';
 import { DeepracerEventManagerStack } from './drem-app-stack';
 
 // Constants
-const NODE_VERSION = '22'; // other possible options: stable, latest, lts
+const NODE_VERSION = '24'; // other possible options: stable, latest, lts
 const CDK_VERSION = '2.1151.0'; // other possible options: latest
 const AMPLIFY_VERSION = '12.14.4';
 
