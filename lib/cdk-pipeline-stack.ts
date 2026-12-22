@@ -16,8 +16,8 @@ import { BaseStack } from './base-stack';
 import { DeepracerEventManagerStack } from './drem-app-stack';
 
 // Constants
-const NODE_VERSION = '22'; // other possible options: stable, latest, lts
-const CDK_VERSION = '2.1106.0'; // other possible options: latest
+const NODE_VERSION = '24'; // other possible options: stable, latest, lts
+const CDK_VERSION = '2.1151.0'; // other possible options: latest
 const AMPLIFY_VERSION = '12.14.4';
 
 export interface InfrastructurePipelineStageProps extends cdk.StackProps {
@@ -231,7 +231,7 @@ export class CdkPipelineStack extends cdk.Stack {
     // Deploy all three websites (main + leaderboard + overlays) to S3 in a single step.
     // Kept as a const so the post-deploy test step can take a dependency on it.
     const websiteDeployStep = new pipelines.CodeBuildStep('WebsiteDeployToS3', {
-      installCommands: [`npm install -g @aws-amplify/cli@${AMPLIFY_VERSION}`],
+      installCommands: [`npm install -g --allow-scripts=@aws-amplify/cli @aws-amplify/cli@${AMPLIFY_VERSION}`],
       buildEnvironment: {
         privileged: true,
         computeType: codebuild.ComputeType.LARGE,
