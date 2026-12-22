@@ -1,4 +1,7 @@
 import * as d3 from 'd3';
+// Adds .transition() to d3 selections. d3 7.9.1+ is marked side-effect free, so without
+// this import the bundler drops it and every overlay animation throws.
+import 'd3-transition';
 
 export function LowerThirdRacerAndLapInfoIn() {
   return d3
