@@ -467,22 +467,24 @@ aws ssm delete-parameter --name /drem/S3RepoBucket --region $REGION
 
 ## Known issues
 
-### Pipeline `Build` fails after upgrading to v3.4.0 with "Cloud assembly schema version mismatch"
+### Upgrade to v3.4.0 through v3.3.1
 
-If you upgrade an existing DREM pipeline to v3.4.0, the first pipeline run fails in the `Build` stage
-(`SynthAndDeployBackend`) with:
+v3.4.0 needs a newer CDK CLI than the one the v3.3.0 pipeline uses, and a pipeline can only update
+its own CLI after a successful build. v3.3.1 changes nothing except that CLI version, so upgrade in
+sequence: **v3.3.0 → v3.3.1 → v3.4.0**. Let the v3.3.1 pipeline run finish (it updates itself, then
+redeploys) before you move to v3.4.0. If you follow `release/stable`, this happens automatically as
+each release is published.
+
+If you skipped v3.3.1, the first v3.4.0 pipeline run fails in the `Build` stage (`SynthAndDeployBackend`) with:
 
 > `This CDK CLI is not compatible with the CDK library used by your application ... You need at least CLI version 2.1149.0 to read this manifest.`
 
-The running pipeline still synthesises with the CDK CLI version from your previous release, and it can only
-update itself after a successful synth. **Fix:** after pulling v3.4.0, update the pipeline once from your machine:
+**Fix:** update the pipeline once from your machine. This updates only the pipeline stack and starts a new
+pipeline run, which then completes normally:
 
 ```sh
 make pipeline.deploy
 ```
-
-This updates only the pipeline stack and starts a new pipeline run, which then completes normally. New
-installations aren't affected.
 
 ### `make install` fails with Lambda `MemorySize` constraint on fresh AWS accounts (rare)
 
