@@ -17,6 +17,9 @@
 >
 > If you run DREM today, see [Moving to DeepRacer on AWS](#moving-to-deepracer-on-aws).
 
+**Thank you!** Thanks to everyone who has helped with DREM over the years, whether with
+code or behind the scenes. Couldn't have done it without you all!
+
 ## Moving to DeepRacer on AWS
 
 1. **Export your data before you tear anything down.** `scripts/drem_export.py` writes
@@ -590,8 +593,3 @@ See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more inform
 ## License
 
 This library is licensed under the MIT-0 License. See the [LICENSE](LICENSE.md) file.
-
-## Thank you
-
-Thanks to everyone who has helped with DREM over the years, whether with code or behind
-the scenes. Couldn't have done it without you all!
