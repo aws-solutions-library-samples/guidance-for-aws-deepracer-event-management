@@ -1,5 +1,13 @@
 # Contributing Guidelines
 
+> [!IMPORTANT]
+> DREM is deprecated in favour of [DeepRacer on AWS](https://docs.aws.amazon.com/solutions/deepracer-on-aws/)
+> ([source](https://github.com/aws-solutions/deepracer-on-aws)). New features and pull
+> requests are no longer accepted; only occasional security fixes will be made until the
+> repository is archived. Please send feature requests and contributions for in-person
+> DeepRacer event management to DeepRacer on AWS instead. The guidelines below are kept
+> for reference.
+
 Thank you for your interest in contributing to our project. Whether it's a bug report, new feature, correction, or additional
 documentation, we greatly value feedback and contributions from our community.
 

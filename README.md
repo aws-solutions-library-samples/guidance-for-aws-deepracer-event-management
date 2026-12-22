@@ -4,6 +4,50 @@
 
 # Welcome to AWS DeepRacer Event Manager (DREM)
 
+> [!WARNING]
+> **DREM is deprecated.** v3.4.0 is the final release. It still deploys and this
+> repository stays available for reference, but it only receives occasional security
+> fixes until it is archived. New features and pull requests are no longer accepted.
+>
+> **Use [DeepRacer on AWS](https://docs.aws.amazon.com/solutions/deepracer-on-aws/)
+> instead** ([source on GitHub](https://github.com/aws-solutions/deepracer-on-aws)).
+> Since v1.3.0 it includes race management for in-person events: multiple tracks,
+> timekeeping, combined leaderboards, fleet and car management, model upload to cars,
+> a commentator view, a public leaderboard and a streaming overlay.
+>
+> If you run DREM today, see [Moving to DeepRacer on AWS](#moving-to-deepracer-on-aws).
+
+**Thank you!** Thanks to everyone who has helped with DREM over the years, whether with
+code or behind the scenes. Couldn't have done it without you all!
+
+## Moving to DeepRacer on AWS
+
+1. **Export your data before you tear anything down.** `scripts/drem_export.py` writes
+   your events, races, leaderboards, fleets, racer profiles and users to local JSON.
+   See [scripts/README.md](./scripts/README.md). Models, car logs and videos are not
+   included, so download any you want to keep from the S3 buckets.
+2. **Deploy DRonAWS** by following its
+   [deployment guide](https://docs.aws.amazon.com/solutions/latest/deepracer-on-aws/prerequisites.html).
+3. **Keep your history.** There is no automated importer. Your export is the record of
+   past events. [docs/migrating-to-dronaws.md](./docs/migrating-to-dronaws.md) describes
+   how DREM data maps onto DRonAWS, if you want to recreate anything there.
+4. **Re-register your cars and timers** with DRonAWS. Cars and timers are registered as
+   SSM hybrid activations, so their registrations cannot be copied from DREM.
+5. **Remove DREM** when you no longer need it. Follow the [Cleanup](#cleanup) steps,
+   including the manual removal of retained S3 buckets and DynamoDB tables.
+
+At the time of writing, some DREM features are not available in DRonAWS:
+
+- Label printing for cars and racers (Brother QL)
+- PDF race results, podium sheets and racer certificates
+- Car log and video processing
+- Per-event landing pages, and QR codes on the leaderboard
+- Languages other than English (DREM ships de, en, es, fr, jp and se)
+
+Check the [DRonAWS changelog](https://github.com/aws-solutions/deepracer-on-aws/blob/main/CHANGELOG.md)
+for the current feature set. If you rely on one of these features, you can raise a
+feature request with the DRonAWS project.
+
 ## Overview
 
 The AWS DeepRacer Event Manager (DREM) is used to run and manage all aspects of in-person events for AWS DeepRacer, an autonomous 1/18th scale race car designed to test reinforcement learning (RL) models by racing on a physical track.
@@ -190,6 +234,23 @@ To manually enable this integration, you can follow these steps:
 To have a custom URL, rather than the default URL in `cloudfront.net`, add `domain_name` to `build.config`. Note; this domain name must be registered as a hosted zone in Route 53 in advance.
 
 DREM will be available on `drem.your_domain`. It is possible to configure this retrospectively for already deployed DREM instances.
+
+#### Optional: Disable the model optimizer
+
+After a model passes the virus scan, DREM converts it to OpenVINO IR (`model.xml` / `model.bin`)
+so stock cars can load it straight away, and marks it `OPTIMIZED`. This uses a Docker image built
+on Ubuntu 20.04 with Intel's OpenVINO 2021 packages, which is rebuilt on every deploy.
+
+To skip it, add this line to `build.config` and redeploy:
+
+```sh
+echo "model_optimizer=false" >> build.config
+```
+
+With the optimizer off, uploaded models stay `AVAILABLE` and cars convert `model.pb` themselves the
+first time it is loaded, so that load is slower. Models that are already `OPTIMIZED` keep working.
+The optimizer only holds stateless resources, so turning it off or back on loses no data, but
+models uploaded while it was off are not optimized later.
 
 ### Option 2. Deploy DREM as a developer / contributor
 
@@ -425,6 +486,35 @@ aws ssm delete-parameter --name /drem/S3RepoBucket --region $REGION
 ```
 
 ## Known issues
+
+### Deploy fails building the ModelOptimizer image
+
+If the pipeline's `Assets` stage, or `make manual.deploy`, fails building the `ModelsOptimizerFunction`
+image (for example `apt-get` can't reach `apt.repos.intel.com/openvino/2021`, or the
+`ubuntu:20.04` base image can't be pulled), the legacy OpenVINO 2021 packages it depends on are no
+longer available. Set `model_optimizer=false` in `build.config` and redeploy. See
+[Optional: Disable the model optimizer](#optional-disable-the-model-optimizer). If you use the
+pipeline, run `make pipeline.deploy` once after changing `build.config` so the pipeline picks up
+the setting.
+
+### Upgrade to v3.4.0 through v3.3.1
+
+v3.4.0 needs a newer CDK CLI than the one the v3.3.0 pipeline uses, and a pipeline can only update
+its own CLI after a successful build. v3.3.1 only updates the pipeline's own tooling, so upgrade in
+sequence: **v3.3.0 → v3.3.1 → v3.4.0**. Let the v3.3.1 pipeline run finish (it updates itself, then
+redeploys) before you move to v3.4.0. If you follow `release/stable`, this happens automatically as
+each release is published.
+
+If you skipped v3.3.1, the first v3.4.0 pipeline run fails in the `Build` stage (`SynthAndDeployBackend`) with:
+
+> `This CDK CLI is not compatible with the CDK library used by your application ... You need at least CLI version 2.1149.0 to read this manifest.`
+
+**Fix:** update the pipeline once from your machine. This updates only the pipeline stack and starts a new
+pipeline run, which then completes normally:
+
+```sh
+make pipeline.deploy
+```
 
 ### `make install` fails with Lambda `MemorySize` constraint on fresh AWS accounts (rare)
 
