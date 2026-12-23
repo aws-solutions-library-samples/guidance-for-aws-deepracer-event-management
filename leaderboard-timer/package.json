@@ -7,14 +7,19 @@
   "license": "ISC",
   "dependencies": {
     "http-proxy": "^1.18.1",
-    "ws": "^8.19.0"
+    "ws": "^8.23.4"
   },
   "optionalDependencies": {
     "node-libgpiod": "^0.6.0",
     "rpi-gpio": "^2.1.7"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": "^22.22.2 || ^24.15.0"
   },
-  "recommendedNode": "20.x LTS"
+  "recommendedNode": "24.x LTS (22.x LTS on a 32-bit OS)",
+  "overrides": {
+    "node-libgpiod": {
+      "node-gyp": "^13.2.0"
+    }
+  }
 }

@@ -3,7 +3,7 @@ name = "guidance-for-aws-deepracer-event-management"
 version = "1.0.0"
 description = "AWS DeepRacer Event Management Solution"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.12"
 license = { text = "Apache-2.0" }
 authors = [
     { name = "AWS Solutions Library" }
@@ -43,7 +43,7 @@ addopts = "-ra -q"
 
 [tool.black]
 line-length = 88
-target-version = ['py38']
+target-version = ['py312']
 include = '\.pyi?$'
 experimental_string_processing = true
 
@@ -53,7 +53,7 @@ multi_line_output = 3
 line_length = 88
 
 [tool.mypy]
-python_version = "3.8"
+python_version = "3.12"
 warn_return_any = true
 warn_unused_configs = true
 check_untyped_defs = true

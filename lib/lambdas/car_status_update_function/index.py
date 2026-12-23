@@ -63,7 +63,7 @@ def lambda_handler(event: dict, context: LambdaContext):
                     last_ping = datetime.strptime(
                         instance["LastPingDateTime"], "%Y-%m-%dT%H:%M:%S.%fZ"
                     )
-                    if datetime.utcnow() - last_ping > timedelta(days=90):
+                    if datetime.now(timezone.utc).replace(tzinfo=None) - last_ping > timedelta(days=90):
                         logger.info(
                             f"Instance {instance['InstanceId']} last pinged more than 90 days ago, skipping."
                         )

@@ -1,6 +1,6 @@
 import os
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from urllib.parse import unquote
 
 import boto3
@@ -59,7 +59,7 @@ def lambda_handler(event: dict, context: LambdaContext) -> str:
             item = {
                 "modelId": str(uuid.uuid4()),
                 "modelKey": unquote(s3_object),
-                "uploadedDateTime": datetime.utcnow().isoformat() + "Z",
+                "uploadedDateTime": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
             }
             logger.debug(f"item: {item}")
             response = table.put_item(Item=item)

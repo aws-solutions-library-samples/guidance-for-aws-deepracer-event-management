@@ -81,7 +81,7 @@ The deployment requires the following tools:
 - [Docker](https://www.docker.com/) with ARM build support
 - [AWS CLI](https://aws.amazon.com/cli) <span style="color:orange">\*</span>
 - [AWS CDK](https://aws.amazon.com/cdk/) with Typescript support (Tested with 2.6.0) <span style="color:orange">\*</span>
-- [Node.js](https://nodejs.org) version 18.x <span style="color:orange">\*</span>
+- [Node.js](https://nodejs.org) version 24.x or later <span style="color:orange">\*</span>
 - (Optional) [Make](https://www.gnu.org/software/make/) buildtool. We provide a Makefile with all required targets for easy use. We recommend installing Make. Run `make help` to see grouped, colourised help for every target. <span style="color:orange">\*</span>
 
 <span style="color:orange">\* Included if you use docker compose</span>

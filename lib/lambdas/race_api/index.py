@@ -3,7 +3,7 @@
 import json
 import os
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from functools import reduce
 from statistics import mean
 
@@ -173,7 +173,7 @@ def deleteRaces(eventId, racesToDelete):
 def addRace(eventId, userId, laps, racedByProxy, averageLaps, trackId=1):
     logger.info(averageLaps)
     raceId = str(uuid.uuid4())
-    created_at = datetime.utcnow().isoformat() + "Z"
+    created_at = datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z"
     race_info = {
         "eventId": eventId,
         "trackId": trackId,

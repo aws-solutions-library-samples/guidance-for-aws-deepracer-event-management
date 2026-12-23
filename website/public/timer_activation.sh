@@ -61,7 +61,10 @@ fi
 # Install Node
 echo -e -n "\n- Install Node\n"
 rpiVersion=$(tr -d '\0' </proc/device-tree/model)
-nodeVersion=v18.20.8
+# node-libgpiod does not build on Node 26 yet, so 64-bit OSes use Node 24 LTS.
+# Node 24+ has no 32-bit ARM builds, so 32-bit OSes use Node 22, the last LTS that does.
+nodeVersion=v24.24.0
+nodeVersion32=v22.24.0
 
 echo -e -n "\n  Detected device: ${rpiVersion}\n"
 
@@ -95,6 +98,7 @@ elif [[ $cpuArch == "armv7l" ]]; then
     # Covers RPi 2/3, Zero 2W and CM3 running a 32-bit OS
     rpiArch=armv7l
     ARCH=arm
+    nodeVersion=${nodeVersion32}
 
     # Official Node.js build for armv7l
     curl -o node-${nodeVersion}-linux-${rpiArch}.tar.xz https://nodejs.org/dist/${nodeVersion}/node-${nodeVersion}-linux-${rpiArch}.tar.xz
@@ -103,6 +107,7 @@ elif [[ $cpuArch == "armv6l" ]]; then
     # Covers RPi Zero, Zero W and original RPi 1 / CM1 (ARMv6)
     rpiArch=armv6l
     ARCH=arm
+    nodeVersion=${nodeVersion32}
 
     # Official builds do not exist for ARMv6; use unofficial builds instead.
     # Releases -> https://unofficial-builds.nodejs.org/download/release/
@@ -157,6 +162,11 @@ npm install
 echo -e -n "\n- Installing node-libgpiod (required for kernel 6.x GPIO support)\n"
 sudo apt-get install -y libgpiod-dev
 npm install node-libgpiod
+
+# It is an optional dependency, so npm reports success even when its build fails.
+if ! node -e "require('node-libgpiod')" &>/dev/null; then
+    echo -e -n "\n  WARNING: node-libgpiod failed to install. The timer will not detect laps on kernel 6.x.\n"
+fi
 
 # Update deepracer-timer.service with the correct $homeDir
 # Using s!search!replace! for sed as there are '/' in the variables

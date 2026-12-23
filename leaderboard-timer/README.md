@@ -117,15 +117,15 @@ Once the SD card has been written, eject it from your computer, insert into the 
 
 ### Node.js Installation
 
-The timer requires **Node.js 18 LTS** or later. The DREM activation script installs Node.js v18.20.8 automatically. To install it manually:
+The timer requires **Node.js 24 LTS**, or **Node.js 22 LTS** on a 32-bit OS (Node.js 24 has no 32-bit ARM builds). Node.js 26 is not supported, because `node-libgpiod` does not build on it. The DREM activation script installs the right version automatically. To install it manually on a 64-bit OS:
 
 ```bash
-# Install Node.js 18 LTS
-curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+# Install Node.js 24 LTS
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
 # Verify installation
-node --version  # Should show v18.x.x
+node --version  # Should show v24.x.x
 npm --version
 ```
 
